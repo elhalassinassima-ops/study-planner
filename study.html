@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyMate - منظم الدراسة</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --cream: #f7f0e5;
+            --beige: #eadcc8;
+            --light: #fffaf3;
+            --brown: #7a5c45;
+            --dark-brown: #4e392b;
+            --accent: #b98b63;
+            --green: #718b67;
+            --red: #b86d61;
+            --shadow: 0 8px 25px rgba(91, 65, 45, 0.10);
+            --radius: 20px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Cairo", sans-serif;
+            background: var(--cream);
+            color: var(--dark-brown);
+            min-height: 100vh;
+        }
+
+        button,
+        input,
+        select {
+            font-family: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        /* ===== SIDEBAR ===== */
+
+        .sidebar {
+            position: fixed;
+            right: 0;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            background: var(--dark-brown);
+            color: white;
+            padding: 28px 18px;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 12px 30px;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--beige);
+            color: var(--dark-brown);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .logo h1 {
+            font-size: 21px;
+        }
+
+        .logo span {
+            color: #d7b996;
+        }
+
+        .nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .nav button {
+            border: none;
+            background: transparent;
+            color: #eadfd4;
+            padding: 14px;
+            border-radius: 13px;
+            text-align: right;
+            font-size: 15px;
+            transition: .25s;
+        }
+
+        .nav button:hover,
+        .nav button.active {
+            background: #6a4e3d;
+            color: white;
+        }
+
+        .nav button span {
+            margin-left: 10px;
+        }
+
+        .sidebar-bottom {
+            position: absolute;
+            bottom: 25px;
+            right: 18px;
+            left: 18px;
+        }
+
+        .theme-btn {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #806654;
+            background: transparent;
+            color: white;
+            border-radius: 12px;
+        }
+
+        /* ===== MAIN ===== */
+
+        .main {
+            margin-right: 250px;
+            padding: 30px;
+            max-width: 1500px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .welcome h2 {
+            font-size: 29px;
+            margin-bottom: 5px;
+        }
+
+        .welcome p {
+            color: #947964;
+        }
+
+        .date-box {
+            background: var(--light);
+            padding: 12px 20px;
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+            font-size: 14px;
+        }
+
+        /* ===== HERO ===== */
+
+        .hero {
+            min-height: 260px;
+            border-radius: 28px;
+            padding: 35px;
+            margin-bottom: 25px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            overflow: hidden;
+
+            background:
+                linear-gradient(90deg, rgba(78,57,43,.94), rgba(78,57,43,.48)),
+                url("https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1400&q=80")
+                center/cover;
+        }
+
+        .hero-text {
+            max-width: 600px;
+        }
+
+        .hero h2 {
+            font-size: 31px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: #f3e7d9;
+            line-height: 1.9;
+        }
+
+        .hero-btn {
+            margin-top: 18px;
+            border: none;
+            background: var(--beige);
+            color: var(--dark-brown);
+            padding: 12px 22px;
+            border-radius: 12px;
+            font-weight: bold;
+        }
+
+        /* ===== CARDS ===== */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: var(--light);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .stat-icon {
+            width: 55px;
+            height: 55px;
+            background: var(--beige);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+        }
+
+        .stat-card h3 {
+            font-size: 23px;
+        }
+
+        .stat-card p {
+            font-size: 13px;
+            color: #9b806b;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 22px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: var(--light);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .card-header h2 {
+            font-size: 19px;
+        }
+
+        .add-btn {
+            border: none;
+            background: var(--brown);
+            color: white;
+            border-radius: 10px;
+            padding: 8px 14px;
+        }
+
+        /* ===== SCHEDULE ===== */
+
+        .schedule {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th {
+            background: var(--beige);
+            padding: 12px;
+            font-size: 13px;
+        }
+
+        td {
+            padding: 12px 8px;
+            text-align: center;
+            border-bottom: 1px solid #eee2d4;
+            font-size: 13px;
+        }
+
+        .subject {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 9px;
+            background: #ead8c4;
+            font-weight: 600;
+        }
+
+        .math {
+            background: #dfd8c8;
+        }
+
+        .programming {
+            background: #d8dfd0;
+        }
+
+        .english {
+            background: #e8d5d0;
+        }
+
+        .free {
+            color: #b4a394;
+        }
+
+        /* ===== TASKS ===== */
+
+        .task-form {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .task-form input {
+            flex: 1;
+            border: 1px solid #e1d2c1;
+            background: white;
+            border-radius: 10px;
+            padding: 11px;
+            outline: none;
+        }
+
+        .task-form button {
+            background: var(--green);
+            border: none;
+            color: white;
+            border-radius: 10px;
+            padding: 0 17px;
+        }
+
+        .tasks {
+            max-height: 330px;
+            overflow-y: auto;
+        }
+
+        .task {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 8px;
+            border-bottom: 1px solid #eee5dc;
+        }
+
+        .task input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--green);
+        }
+
+        .task-name {
+            flex: 1;
+        }
+
+        .task.completed .task-name {
+            text-decoration: line-through;
+            color: #aa9a8b;
+        }
+
+        .delete-task {
+            border: none;
+            background: transparent;
+            color: var(--red);
+            font-size: 18px;
+        }
+
+        /* ===== TIMER ===== */
+
+        .timer {
+            text-align: center;
+            padding: 15px 0;
+        }
+
+        .timer-circle {
+            width: 190px;
+            height: 190px;
+            border-radius: 50%;
+            margin: 10px auto 20px;
+            background:
+                radial-gradient(circle, var(--light) 64%, transparent 65%),
+                conic-gradient(var(--brown) 0deg, var(--beige) 0deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .timer-circle::before {
+            content: "";
+            position: absolute;
+            inset: 9px;
+            border-radius: 50%;
+            border: 3px solid #eadcc8;
+        }
+
+        .timer-number {
+            font-size: 39px;
+            font-weight: 800;
+            position: relative;
+        }
+
+        .timer-label {
+            color: #9a806c;
+            margin-bottom: 15px;
+        }
+
+        .timer-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .timer-buttons button {
+            border: none;
+            padding: 10px 17px;
+            border-radius: 10px;
+            background: var(--brown);
+            color: white;
+        }
+
+        .timer-buttons button.reset {
+            background: var(--beige);
+            color: var(--dark-brown);
+        }
+
+        .timer-mode {
+            display: flex;
+            justify-content: center;
+            gap: 7px;
+            margin-bottom: 15px;
+        }
+
+        .timer-mode button {
+            border: 1px solid #d9c7b4;
+            background: transparent;
+            color: var(--brown);
+            padding: 6px 12px;
+            border-radius: 8px;
+        }
+
+        .timer-mode button.active {
+            background: var(--brown);
+            color: white;
+        }
+
+        /* ===== PROGRESS ===== */
+
+        .progress-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .progress-item {
+            margin-bottom: 20px;
+        }
+
+        .progress-title {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 7px;
+            font-size: 14px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 11px;
+            background: #eadfd3;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 20px;
+            background: var(--brown);
+            transition: width .5s;
+        }
+
+        /* ===== GRADE ===== */
+
+        .grade-form {
+            display: grid;
+            grid-template-columns: 1fr 100px 100px auto;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .grade-form input {
+            border: 1px solid #ded0c1;
+            padding: 10px;
+            border-radius: 9px;
+            outline: none;
+        }
+
+        .grade-form button {
+            border: none;
+            background: var(--green);
+            color: white;
+            border-radius: 9px;
+        }
+
+        .grades-table {
+            overflow-x: auto;
+        }
+
+        .average {
+            text-align: center;
+            background: var(--beige);
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 18px;
+        }
+
+        .average strong {
+            font-size: 38px;
+            display: block;
+            color: var(--brown);
+        }
+
+        /* ===== IMAGE CARDS ===== */
+
+        .study-image {
+            height: 150px;
+            border-radius: 16px;
+            background-size: cover;
+            background-position: center;
+            margin-bottom: 15px;
+        }
+
+        .image-1 {
+            background-image: url("https://images.unsplash.com/photo-1453738773917-9c3eff1db985?auto=format&fit=crop&w=800&q=80");
+        }
+
+        .image-2 {
+            background-image: url("https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80");
+        }
+
+        /* ===== DARK MODE ===== */
+
+        body.dark {
+            --cream: #29231f;
+            --light: #352d27;
+            --beige: #55473b;
+            --brown: #c19a74;
+            --dark-brown: #f0e4d5;
+            --accent: #c19a74;
+            color: #f0e4d5;
+        }
+
+        body.dark .stat-card,
+        body.dark .card,
+        body.dark .date-box {
+            box-shadow: 0 8px 25px rgba(0,0,0,.2);
+        }
+
+        body.dark input {
+            background: #40362f;
+            color: white;
+            border-color: #655548;
+        }
+
+        body.dark td {
+            border-color: #51453b;
+        }
+
+        /* ===== RESPONSIVE ===== */
+
+        @media (max-width: 1100px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .grid,
+            .progress-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 750px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+                padding: 15px;
+            }
+
+            .logo {
+                padding-bottom: 15px;
+            }
+
+            .nav {
+                flex-direction: row;
+                overflow-x: auto;
+            }
+
+            .nav button {
+                white-space: nowrap;
+            }
+
+            .sidebar-bottom {
+                display: none;
+            }
+
+            .main {
+                margin-right: 0;
+                padding: 17px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                gap: 10px;
+                flex-direction: column;
+            }
+
+            .hero {
+                padding: 25px;
+            }
+
+            .hero h2 {
+                font-size: 24px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .grade-form {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== SIDEBAR ===== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">📚</div>
+            <div>
+                <h1>Study<span>Mate</span></h1>
+            </div>
+        </div>
+
+        <nav class="nav">
+            <button class="active" onclick="scrollToSection('dashboard')">
+                <span>🏠</span> الرئيسية
+            </button>
+
+            <button onclick="scrollToSection('scheduleSection')">
+                <span>📅</span> جدول الحصص
+            </button>
+
+            <button onclick="scrollToSection('tasksSection')">
+                <span>✅</span> المهام
+            </button>
+
+            <button onclick="scrollToSection('timerSection')">
+                <span>⏱️</span> مؤقت المراجعة
+            </button>
+
+            <button onclick="scrollToSection('progressSection')">
+                <span>📊</span> التقدم والمعدل
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button class="theme-btn" onclick="toggleDarkMode()">
+                🌙 تغيير المظهر
+            </button>
+        </div>
+
+    </aside>
+
+
+    <!-- ===== MAIN ===== -->
+
+    <main class="main" id="dashboard">
+
+        <div class="topbar">
+
+            <div class="welcome">
+                <h2>مرحباً بك 👋</h2>
+                <p>نظّم دراستك وحقق أهدافك خطوة بخطوة.</p>
+            </div>
+
+            <div class="date-box" id="todayDate"></div>
+
+        </div>
+
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <div class="hero-text">
+
+                <h2>اجعل دراستك أكثر تنظيماً ✨</h2>
+
+                <p>
+                    خطط ليومك، أنجز مهامك، راقب تقدمك
+                    واحسب معدلك بسهولة من مكان واحد.
+                </p>
+
+                <button class="hero-btn"
+                        onclick="scrollToSection('tasksSection')">
+                    ابدأ الدراسة 🚀
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- STATS -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon">📚</div>
+                <div>
+                    <h3 id="totalTasks">0</h3>
+                    <p>إجمالي المهام</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div>
+                    <h3 id="completedTasks">0</h3>
+                    <p>المهام المنجزة</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">⏱️</div>
+                <div>
+                    <h3 id="studyMinutes">0</h3>
+                    <p>دقائق المراجعة</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">⭐</div>
+                <div>
+                    <h3 id="averageSmall">--</h3>
+                    <p>المعدل</p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- SCHEDULE + TIMER -->
+
+        <div class="grid">
+
+            <!-- SCHEDULE -->
+
+            <section class="card" id="scheduleSection">
+
+                <div class="card-header">
+                    <h2>📅 جدول الحصص</h2>
+                    <button class="add-btn"
+                            onclick="alert('يمكنك تعديل المواد مباشرة من الكود.')">
+                        + إضافة
+                    </button>
+                </div>
+
+                <div class="schedule">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>الوقت</th>
+                                <th>الأحد</th>
+                                <th>الإثنين</th>
+                                <th>الثلاثاء</th>
+                                <th>الأربعاء</th>
+                                <th>الخميس</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>08:00 - 09:30</td>
+                                <td><span class="subject">رياضيات</span></td>
+                                <td><span class="subject programming">برمجة</span></td>
+                                <td><span class="subject english">إنجليزية</span></td>
+                                <td><span class="subject">رياضيات</span></td>
+                                <td><span class="subject programming">برمجة</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>10:00 - 11:30</td>
+                                <td><span class="subject programming">إعلام آلي</span></td>
+                                <td><span class="subject">فيزياء</span></td>
+                                <td><span class="free">—</span></td>
+                                <td><span class="subject english">إنجليزية</span></td>
+                                <td><span class="subject">فيزياء</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>13:00 - 14:30</td>
+                                <td><span class="subject english">إنجليزية</span></td>
+                                <td><span class="subject">رياضيات</span></td>
+                                <td><span class="subject programming">برمجة</span></td>
+                                <td><span class="free">—</span></td>
+                                <td><span class="subject">رياضيات</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>15:00 - 16:30</td>
+                                <td><span class="free">—</span></td>
+                                <td><span class="subject programming">مشروع</span></td>
+                                <td><span class="subject">فيزياء</span></td>
+                                <td><span class="subject programming">إعلام آلي</span></td>
+                                <td><span class="free">—</span></td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- TIMER -->
+
+            <section class="card" id="timerSection">
+
+                <div class="card-header">
+                    <h2>⏱️ مؤقت المراجعة</h2>
+                </div>
+
+                <div class="timer">
+
+                    <div class="timer-mode">
+                        <button class="active" onclick="setTimer(25, this)">
+                            25 دقيقة
+                        </button>
+
+                        <button onclick="setTimer(50, this)">
+                            50 دقيقة
+                        </button>
+
+                        <button onclick="setTimer(5, this)">
+                            استراحة
+                        </button>
+                    </div>
+
+                    <div class="timer-circle">
+
+                        <div class="timer-number" id="timer">
+                            25:00
+                        </div>
+
+                    </div>
+
+                    <div class="timer-label" id="timerLabel">
+                        وقت التركيز 📖
+                    </div>
+
+                    <div class="timer-buttons">
+
+                        <button onclick="startTimer()">
+                            ▶ تشغيل
+                        </button>
+
+                        <button onclick="pauseTimer()">
+                            ⏸ إيقاف
+                        </button>
+
+                        <button class="reset" onclick="resetTimer()">
+                            ↻ إعادة
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- TASKS -->
+
+        <section class="card" id="tasksSection">
+
+            <div class="card-header">
+                <h2>✅ قائمة المهام</h2>
+            </div>
+
+            <form class="task-form" onsubmit="addTask(event)">
+
+                <input
+                    type="text"
+                    id="taskInput"
+                    placeholder="مثلاً: مراجعة درس البرمجة..."
+                    required
+                >
+
+                <button type="submit">
+                    إضافة
+                </button>
+
+            </form>
+
+            <div class="tasks" id="tasks"></div>
+
+        </section>
+
+
+        <br>
+
+
+        <!-- PROGRESS -->
+
+        <section class="progress-section" id="progressSection">
+
+            <div class="card">
+
+                <div class="card-header">
+                    <h2>📊 تتبع التقدم</h2>
+                </div>
+
+                <div class="progress-item">
+
+                    <div class="progress-title">
+                        <span>إنجاز المهام</span>
+                        <strong id="taskProgressText">0%</strong>
+                    </div>
+
+                    <div class="progress-bar">
+                        <div class="progress-fill"
+                             id="taskProgress"
+                             style="width:0%">
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="progress-item">
+
+                    <div class="progress-title">
+                        <span>الرياضيات</span>
+                        <strong>75%</strong>
+                    </div>
+
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width:75%"></div>
+                    </div>
+
+                </div>
+
+
+                <div class="progress-item">
+
+                    <div class="progress-title">
+                        <span>البرمجة</span>
+                        <strong>60%</strong>
+                    </div>
+
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width:60%"></div>
+                    </div>
+
+                </div>
+
+
+                <div class="progress-item">
+
+                    <div class="progress-title">
+                        <span>الإنجليزية</span>
+                        <strong>85%</strong>
+                    </div>
+
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width:85%"></div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- IMAGE CARD -->
+
+            <div class="card">
+
+                <div class="study-image image-1"></div>
+
+                <h2 style="margin-bottom:8px;">
+                    💡 نصيحة اليوم
+                </h2>
+
+                <p style="color:#9b806b; line-height:1.9;">
+                    لا تحاول دراسة كل شيء دفعة واحدة.
+                    قسّم دراستك إلى جلسات قصيرة وركّز
+                    على مهمة واحدة في كل مرة.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <br>
+
+
+        <!-- GRADES -->
+
+        <section class="card" id="gradesSection">
+
+            <div class="card-header">
+
+                <h2>🧮 حساب المعدل</h2>
+
+            </div>
+
+            <form class="grade-form" onsubmit="addGrade(event)">
+
+                <input
+                    type="text"
+                    id="subjectInput"
+                    placeholder="المادة"
+                    required
+                >
+
+                <input
+                    type="number"
+                    id="gradeInput"
+                    placeholder="العلامة"
+                    min="0"
+                    max="20"
+                    step="0.01"
+                    required
+                >
+
+                <input
+                    type="number"
+                    id="coefInput"
+                    placeholder="المعامل"
+                    min="1"
+                    max="20"
+                    value="1"
+                    required
+                >
+
+                <button type="submit">
+                    إضافة
+                </button>
+
+            </form>
+
+
+            <div class="grades-table">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>المادة</th>
+                            <th>العلامة /20</th>
+                            <th>المعامل</th>
+                            <th>النتيجة</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="grades"></tbody>
+
+                </table>
+
+            </div>
+
+
+            <div class="average">
+
+                <span>معدلك الحالي</span>
+
+                <strong id="average">
+                    --
+                </strong>
+
+                <span>/ 20</span>
+
+            </div>
+
+        </section>
+
+
+        <br>
+
+
+        <!-- FINAL IMAGE -->
+
+        <section class="card">
+
+            <div class="study-image image-2"></div>
+
+            <h2>🌱 استمر في التقدم</h2>
+
+            <p style="color:#9b806b; margin-top:8px; line-height:1.8;">
+                كل جلسة دراسة صغيرة تقرّبك من هدفك.
+                لا تبحث عن الكمال، ابحث عن الاستمرارية.
+            </p>
+
+        </section>
+
+    </main>
+
+
+<script>
+
+    /* =========================================
+       DATE
+    ========================================= */
+
+    const today = new Date();
+
+    document.getElementById("todayDate").textContent =
+        today.toLocaleDateString("ar-DZ", {
+            weekday: "long",
+            year: "numeric",
+            month: "long",
+            day: "numeric"
+        });
+
+
+    /* =========================================
+       NAVIGATION
+    ========================================= */
+
+    function scrollToSection(id) {
+
+        const element = document.getElementById(id);
+
+        if (element) {
+            element.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }
+
+    }
+
+
+    /* =========================================
+       TASKS
+    ========================================= */
+
+    let tasks =
+        JSON.parse(localStorage.getItem("studyTasks")) || [
+            {
+                text: "مراجعة درس الرياضيات",
+                completed: false
+            },
+            {
+                text: "حل تمارين البرمجة",
+                completed: true
+            },
+            {
+                text: "قراءة درس الإنجليزية",
+                completed: false
+            }
+        ];
+
+
+    function saveTasks() {
+        localStorage.setItem(
+            "studyTasks",
+            JSON.stringify(tasks)
+        );
+    }
+
+
+    function renderTasks() {
+
+        const container =
+            document.getElementById("tasks");
+
+        container.innerHTML = "";
+
+        tasks.forEach((task, index) => {
+
+            const div = document.createElement("div");
+
+            div.className =
+                "task " +
+                (task.completed ? "completed" : "");
+
+            div.innerHTML = `
+
+                <input
+                    type="checkbox"
+                    ${task.completed ? "checked" : ""}
+                    onchange="toggleTask(${index})"
+                >
+
+                <span class="task-name">
+                    ${escapeHTML(task.text)}
+                </span>
+
+                <button
+                    class="delete-task"
+                    onclick="deleteTask(${index})">
+                    ×
+                </button>
+            `;
+
+            container.appendChild(div);
+
+        });
+
+        updateStats();
+
+    }
+
+
+    function addTask(event) {
+
+        event.preventDefault();
+
+        const input =
+            document.getElementById("taskInput");
+
+        const text = input.value.trim();
+
+        if (!text) return;
+
+        tasks.push({
+            text: text,
+            completed: false
+        });
+
+        input.value = "";
+
+        saveTasks();
+
+        renderTasks();
+
+    }
+
+
+    function toggleTask(index) {
+
+        tasks[index].completed =
+            !tasks[index].completed;
+
+        saveTasks();
+
+        renderTasks();
+
+    }
+
+
+    function deleteTask(index) {
+
+        tasks.splice(index, 1);
+
+        saveTasks();
+
+        renderTasks();
+
+    }
+
+
+    function escapeHTML(text) {
+
+        const div =
+            document.createElement("div");
+
+        div.textContent = text;
+
+        return div.innerHTML;
+
+    }
+
+
+    /* =========================================
+       STATISTICS
+    ========================================= */
+
+    let studyMinutes =
+        Number(localStorage.getItem("studyMinutes")) || 0;
+
+
+    function updateStats() {
+
+        const total = tasks.length;
+
+        const completed =
+            tasks.filter(t => t.completed).length;
+
+        document.getElementById("totalTasks")
+            .textContent = total;
+
+        document.getElementById("completedTasks")
+            .textContent = completed;
+
+        document.getElementById("studyMinutes")
+            .textContent = studyMinutes;
+
+
+        let percentage = total
+            ? Math.round((completed / total) * 100)
+            : 0;
+
+        document.getElementById("taskProgress")
+            .style.width = percentage + "%";
+
+        document.getElementById("taskProgressText")
+            .textContent = percentage + "%";
+
+    }
+
+
+    /* =========================================
+       POMODORO TIMER
+    ========================================= */
+
+    let timerMinutes = 25;
+
+    let remainingSeconds =
+        timerMinutes * 60;
+
+    let timerInterval = null;
+
+    let running = false;
+
+
+    function updateTimerDisplay() {
+
+        const minutes =
+            Math.floor(remainingSeconds / 60);
+
+        const seconds =
+            remainingSeconds % 60;
+
+        document.getElementById("timer")
+            .textContent =
+            String(minutes).padStart(2, "0")
+            + ":" +
+            String(seconds).padStart(2, "0");
+
+    }
+
+
+    function setTimer(minutes, button) {
+
+        clearInterval(timerInterval);
+
+        running = false;
+
+        timerMinutes = minutes;
+
+        remainingSeconds =
+            minutes * 60;
+
+        updateTimerDisplay();
+
+        document
+            .querySelectorAll(".timer-mode button")
+            .forEach(btn => btn.classList.remove("active"));
+
+        button.classList.add("active");
+
+        document.getElementById("timerLabel")
+            .textContent =
+            minutes === 5
+            ? "وقت الاستراحة ☕"
+            : "وقت التركيز 📖";
+
+    }
+
+
+    function startTimer() {
+
+        if (running) return;
+
+        running = true;
+
+        timerInterval =
+            setInterval(() => {
+
+                if (remainingSeconds > 0) {
+
+                    remainingSeconds--;
+
+                    updateTimerDisplay();
+
+                } else {
+
+                    clearInterval(timerInterval);
+
+                    running = false;
+
+                    if (timerMinutes !== 5) {
+
+                        studyMinutes += timerMinutes;
+
+                        localStorage.setItem(
+                            "studyMinutes",
+                            studyMinutes
+                        );
+
+                        updateStats();
+
+                    }
+
+                    alert("انتهى الوقت! 🎉");
+
+                }
+
+            }, 1000);
+
+    }
+
+
+    function pauseTimer() {
+
+        clearInterval(timerInterval);
+
+        running = false;
+
+    }
+
+
+    function resetTimer() {
+
+        clearInterval(timerInterval);
+
+        running = false;
+
+        remainingSeconds =
+            timerMinutes * 60;
+
+        updateTimerDisplay();
+
+    }
+
+
+    /* =========================================
+       GRADES
+    ========================================= */
+
+    let grades =
+        JSON.parse(localStorage.getItem("studyGrades")) || [];
+
+
+    function saveGrades() {
+
+        localStorage.setItem(
+            "studyGrades",
+            JSON.stringify(grades)
+        );
+
+    }
+
+
+    function addGrade(event) {
+
+        event.preventDefault();
+
+        const subject =
+            document.getElementById("subjectInput")
+                .value.trim();
+
+        const grade =
+            Number(
+                document.getElementById("gradeInput")
+                    .value
+            );
+
+        const coef =
+            Number(
+                document.getElementById("coefInput")
+                    .value
+            );
+
+        if (!subject || grade < 0 || grade > 20 || coef < 1) {
+            return;
+        }
+
+        grades.push({
+            subject,
+            grade,
+            coef
+        });
+
+        document.getElementById("subjectInput").value = "";
+
+        document.getElementById("gradeInput").value = "";
+
+        document.getElementById("coefInput").value = "1";
+
+        saveGrades();
+
+        renderGrades();
+
+    }
+
+
+    function renderGrades() {
+
+        const tbody =
+            document.getElementById("grades");
+
+        tbody.innerHTML = "";
+
+        grades.forEach((item, index) => {
+
+            const result =
+                (item.grade * item.coef)
+                    .toFixed(2);
+
+            const row =
+                document.createElement("tr");
+
+            row.innerHTML = `
+
+                <td>${escapeHTML(item.subject)}</td>
+
+                <td>${item.grade.toFixed(2)}</td>
+
+                <td>${item.coef}</td>
+
+                <td>
+                    ${result}
+                    <button
+                        onclick="deleteGrade(${index})"
+                        style="
+                            border:none;
+                            background:none;
+                            color:#b86d61;
+                            margin-right:10px;
+                            cursor:pointer;
+                        ">
+                        🗑️
+                    </button>
+                </td>
+            `;
+
+            tbody.appendChild(row);
+
+        });
+
+        calculateAverage();
+
+    }
+
+
+    function deleteGrade(index) {
+
+        grades.splice(index, 1);
+
+        saveGrades();
+
+        renderGrades();
+
+    }
+
+
+    function calculateAverage() {
+
+        if (grades.length === 0) {
+
+            document.getElementById("average")
+                .textContent = "--";
+
+            document.getElementById("averageSmall")
+                .textContent = "--";
+
+            return;
+        }
+
+        let totalPoints = 0;
+
+        let totalCoef = 0;
+
+        grades.forEach(item => {
+
+            totalPoints +=
+                item.grade * item.coef;
+
+            totalCoef += item.coef;
+
+        });
+
+        const average =
+            totalPoints / totalCoef;
+
+        const formatted =
+            average.toFixed(2);
+
+        document.getElementById("average")
+            .textContent = formatted;
+
+        document.getElementById("averageSmall")
+            .textContent = formatted;
+
+    }
+
+
+    /* =========================================
+       DARK MODE
+    ========================================= */
+
+    function toggleDarkMode() {
+
+        document.body.classList.toggle("dark");
+
+        localStorage.setItem(
+            "darkMode",
+            document.body.classList.contains("dark")
+        );
+
+    }
+
+
+    if (
+        localStorage.getItem("darkMode") === "true"
+    ) {
+
+        document.body.classList.add("dark");
+
+    }
+
+
+    /* =========================================
+       INITIALIZE
+    ========================================= */
+
+    renderTasks();
+
+    renderGrades();
+
+    updateTimerDisplay();
+
+</script>
+
+</body>
+</html>
